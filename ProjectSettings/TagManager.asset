@@ -6,11 +6,12 @@ TagManager:
   tags:
   - Key
   - Door
+  - Agua
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Suelo
   - Water
   - UI
   - 

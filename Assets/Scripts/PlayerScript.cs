@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerScript : MonoBehaviour
 {
+    private Vector3 puntoInicio;
     //Referencias
     PlayerInput playerInput;
     SpriteRenderer sr;
@@ -14,7 +15,10 @@ public class PlayerScript : MonoBehaviour
 
     Vector2 movementInput;
     public bool isGrounded;
-
+    private void Awake()
+    {
+        puntoInicio = transform.position;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -72,6 +76,11 @@ public class PlayerScript : MonoBehaviour
         if(collision.gameObject.tag == "Key") 
         {
             collision.transform.position = transform.position;
+        }
+        
+        if(collision.gameObject.tag == "Agua")
+        {
+            transform.position = puntoInicio;
         }
     }
 
